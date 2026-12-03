@@ -1,4 +1,4 @@
-"""Render-level measurements; intentionally identical to analyze_edits.py."""
+"""Render-level video and beat-sync measurements."""
 
 from __future__ import annotations
 

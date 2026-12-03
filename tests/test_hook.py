@@ -23,7 +23,7 @@ from tuff_edit.hook import (
 )
 from tuff_edit.hook_audio import _exact
 
-PRESET = Path(__file__).resolve().parents[1] / "presets" / "club_rules.json"
+PRESET = Path(__file__).resolve().parents[1] / "presets" / "example_speech_hook.json"
 
 
 def make_transcript(*pairs, duration: float = 10.0) -> Transcript:
@@ -86,11 +86,11 @@ def test_plan_hook_rejects_window_shorter_than_a_line() -> None:
 
 def test_preset_hook_strips_dead_air_and_marks_peak() -> None:
     hook = preset_hook()
-    assert hook.duration == 7.26
+    assert hook.duration == 6.91
     assert len(hook.cues) == 4
     assert hook.cues[0].start == 0.0
-    assert [round(c.start, 2) for c in hook.cues] == [0.0, 1.38, 2.96, 4.66]
-    assert hook.cues[-1].text.endswith("!") and "DO NOT TALK" in hook.cues[-1].text
+    assert [round(c.start, 2) for c in hook.cues] == [0.0, 1.37, 2.89, 4.51]
+    assert hook.cues[-1].text.endswith("!") and "wait for the cut" in hook.cues[-1].text
     assert hook.end - hook.start > 8.0
 
 
@@ -179,13 +179,13 @@ def test_hook_video_bounds_bridge_the_edit_gap() -> None:
     bounds = hook_video_bounds(hook)
     assert len(bounds) == 4
     assert sum(duration for _, duration in bounds) == pytest.approx(hook.duration)
-    assert bounds[0] == (2576.4, 1.38)
+    assert bounds[0] == (120.0, 1.37)
 
 
 def test_hook_video_spans_are_frame_exact() -> None:
     hook = preset_hook()
     spans = hook_video_spans(hook, 30)
-    assert sum(frames for _, _, frames in spans) == 218
+    assert sum(frames for _, _, frames in spans) == 207
     assert all(frames > 0 for _, _, frames in spans)
 
 
@@ -201,7 +201,7 @@ def test_ass_document_scales_the_peak_cues() -> None:
     assert "Noto Serif" in doc
     assert "\\fs62\\b1\\blur8" in doc
     assert "\\blur5" in doc
-    assert "0:00:04.66" in doc
+    assert "0:00:04.51" in doc
 
 
 def test_ass_document_escapes_text_and_sets_times() -> None:

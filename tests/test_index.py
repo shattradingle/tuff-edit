@@ -94,7 +94,7 @@ def test_seed_times_without_moments_is_still_a_grid() -> None:
 
 
 def test_seed_times_keeps_curated_weights() -> None:
-    moment = KeyMoment("fight", 10.0, 20.0, 5.0, ("action",))
+    moment = KeyMoment("action_peak", 10.0, 20.0, 5.0, ("action",))
     seeds = seed_times((moment,), 0.0, 100.0, 4)
     assert any(weight == 5.0 for _, weight in seeds)
     assert len(seeds) > 4

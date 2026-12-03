@@ -133,15 +133,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     strips = sub.add_parser("strips", help="render 4x1 contact strips")
-    strips.add_argument("--dir", type=Path, default=scratch / "tt_edits")
-    strips.add_argument("--out", type=Path, default=scratch / "ref_frames")
+    strips.add_argument("--dir", type=Path, default=scratch / "edits")
+    strips.add_argument("--out", type=Path, default=scratch / "reference_frames")
     strips.add_argument("--names", nargs="+", required=True)
     strips.add_argument("--count", type=int, default=4)
     strips.add_argument("--tile", type=int, default=360)
     strips.set_defaults(func=cmd_strips)
 
     asr = sub.add_parser("asr", help="transcribe every match in a directory")
-    asr.add_argument("--dir", type=Path, default=scratch / "tt_edits")
+    asr.add_argument("--dir", type=Path, default=scratch / "edits")
     asr.add_argument("--glob", default="*.mp4")
     asr.add_argument("--out", type=Path, default=scratch / "asr")
     asr.add_argument("--model", default="small.en")

@@ -17,7 +17,6 @@ from tuff_edit.signals import signature_similarity
 
 MIN_MOVIE_GAP = 75.0
 SIMILARITY_MAX = 0.90
-HOOK_EXCLUDE = (2560.0, 2665.0)
 
 
 def _filter_pool(candidates: Sequence[Candidate], thresholds: SelectThresholds) -> list[Candidate]:

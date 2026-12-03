@@ -155,14 +155,29 @@ def test_select_candidates_rejects_similar_frames_and_short_windows() -> None:
         select_candidates(recipe, make_index([10.0, 100.0, 200.0], max_len=0.4))
 
 
-def test_select_candidates_can_exclude_the_hook_scene() -> None:
+def test_select_candidates_can_exclude_a_requested_window() -> None:
     recipe = make_recipe([0.5, 1.0], 2.0)
     picks = select_candidates(
         recipe,
-        make_index([2570.0, 100.0, 200.0, 300.0]),
-        exclude=((2560.0, 2665.0),),
+        make_index([520.0, 100.0, 200.0, 300.0]),
+        exclude=((500.0, 600.0),),
     )
-    assert all(p.start < 2560.0 or p.start > 2665.0 for p in picks)
+    assert all(p.start < 500.0 or p.start > 600.0 for p in picks)
+
+
+def test_plan_segments_has_no_hidden_default_exclusion_window() -> None:
+    recipe = make_recipe([1.0, 2.0], 3.0)
+    segments = plan_segments(
+        recipe,
+        make_index([2600.0, 100.0, 200.0]),
+        6.0,
+        1920,
+        800,
+        30,
+        (0.0,),
+    )
+    assert len(segments) == 3
+    assert 2600.0 in {seg.source_start for seg in segments}
 
 
 def test_select_candidates_prefers_close_up_for_long_holds() -> None:

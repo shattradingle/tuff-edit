@@ -71,6 +71,7 @@ class BuildConfig:
     asr_model: str = "small.en"
     asr_cache: str | None = None
     thresholds: SelectThresholds | None = None
+    exclude: tuple[tuple[float, float], ...] = ()
 
 
 def _fit(signal: np.ndarray, samples: int) -> np.ndarray:
@@ -200,6 +201,7 @@ def prepare_plan(source: Path, config: BuildConfig) -> Plan:
         grade=config.grade,
         interp=config.interp,
         thresholds=config.thresholds,
+        exclude=config.exclude,
     )
 
 

@@ -17,9 +17,9 @@ def sig(level: float) -> tuple[float, ...]:
 
 def make_manifest(starts, *, face_frac: float = 1.0) -> RenderManifest:
     return RenderManifest(
-        hook_start=2576.4,
-        hook_end=2586.42,
-        hook_len=7.26,
+        hook_start=120.0,
+        hook_end=129.8,
+        hook_len=6.91,
         final=18.56,
         fps=30,
         segments=tuple(

@@ -8,7 +8,7 @@ from tuff_edit.cli import _hook, build_parser, main
 from tuff_edit.media import write_json_atomic
 from tuff_edit.models import BuildError
 
-PRESET = Path(__file__).resolve().parents[1] / "presets" / "club_rules.json"
+PRESET = Path(__file__).resolve().parents[1] / "presets" / "example_speech_hook.json"
 
 
 def hook_args(**overrides) -> argparse.Namespace:
@@ -45,19 +45,19 @@ def test_help_exits_cleanly(capsys) -> None:
 
 def test_hook_from_preset_json() -> None:
     hook = _hook(hook_args(hook_blocks_json=PRESET))
-    assert hook.duration == 7.26
+    assert hook.duration == 6.91
     assert len(hook.blocks) == 4
 
 
 def test_hook_from_transcript_window(tmp_path: Path) -> None:
     transcript = Transcript(
-        "x", "m", "en", 20.0, (Segment(1.0, 2.0, "first rule"), Segment(2.0, 3.0, "second"))
+        "x", "m", "en", 20.0, (Segment(1.0, 2.0, "opening line"), Segment(2.0, 3.0, "second"))
     )
     path = tmp_path / "t.json"
     write_json_atomic(path, transcript.to_dict())
-    hook = _hook(hook_args(hook_start=1.0, hook_end=3.0, transcript=path, hook_query="first"))
+    hook = _hook(hook_args(hook_start=1.0, hook_end=3.0, transcript=path, hook_query="opening"))
     assert len(hook.cues) == 1
-    assert hook.cues[0].text == "first rule"
+    assert hook.cues[0].text == "opening line"
 
 
 def test_hook_requires_a_configuration() -> None:

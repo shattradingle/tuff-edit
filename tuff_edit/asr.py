@@ -170,8 +170,8 @@ def _wav_cmd(
         cmd += ["-ss", f"{start:.3f}"]
     cmd += ["-i", str(source), "-vn"]
     if pan_fallback:
-        # Some TikTok rips label stereo as LFE+LFE2, which swr refuses to
-        # downmix; explicit pan coefficients bypass channel-layout parsing.
+        # Some H.264/AAC mobile exports tag stereo streams as LFE+LFE2, which swr
+        # refuses to downmix; explicit pan coefficients bypass channel-layout parsing.
         cmd += ["-af", "pan=mono|c0=0.5*c0+0.5*c1"]
     else:
         cmd += ["-ac", "1"]

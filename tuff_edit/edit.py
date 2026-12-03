@@ -16,7 +16,7 @@ from tuff_edit.models import (
     SourceIndex,
     thresholds_for,
 )
-from tuff_edit.selection import HOOK_EXCLUDE, select_candidates
+from tuff_edit.selection import select_candidates
 from tuff_edit.subject import crop_offset, pan_crop_expr
 
 FPS = 30
@@ -121,7 +121,7 @@ def plan_segments(
     *,
     profile: str = "live",
     thresholds: SelectThresholds | None = None,
-    exclude: Sequence[tuple[float, float]] = (HOOK_EXCLUDE,),
+    exclude: Sequence[tuple[float, float]] = (),
 ) -> tuple[Segment, ...]:
     bounds = body_bounds(recipe, hook_len, fps)
     picks = select_candidates(recipe, index, thresholds=thresholds, exclude=exclude, majors=majors)
@@ -166,6 +166,7 @@ def build_plan(
     grade: str | None = None,
     interp: str = "none",
     thresholds: SelectThresholds | None = None,
+    exclude: Sequence[tuple[float, float]] = (),
 ) -> Plan:
     majors = (0.0, *top_drops(recipe.drops))
     gate = thresholds or thresholds_for(profile)
@@ -179,6 +180,7 @@ def build_plan(
         majors,
         profile=profile,
         thresholds=gate,
+        exclude=exclude,
     )
     body_len = round(recipe.duration * fps) / fps
     return Plan(

@@ -16,7 +16,7 @@ from tuff_edit.verify import (
     max_pair_similarity,
 )
 
-PRESET = Path(__file__).resolve().parents[1] / "presets" / "club_rules.json"
+PRESET = Path(__file__).resolve().parents[1] / "presets" / "example_speech_hook.json"
 
 
 def preset_hook():
@@ -24,8 +24,8 @@ def preset_hook():
 
 
 def test_frame_picks_starts_at_the_peak_cue() -> None:
-    picks = frame_picks(preset_hook(), 7.26, 18.56, 30)
-    assert picks[0] == pytest.approx(5.96, abs=0.01)
+    picks = frame_picks(preset_hook(), 6.91, 18.56, 30)
+    assert picks[0] == pytest.approx(5.71, abs=0.01)
     assert all(0.1 < t < 18.41 for t in picks)
 
 

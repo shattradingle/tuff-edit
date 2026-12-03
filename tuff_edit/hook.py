@@ -147,7 +147,7 @@ def blocks_from_transcript(
     end: float,
     query: str | None = None,
 ) -> tuple[SpeechBlock, ...]:
-    """Build SpeecBlocks from ASR timestamps instead of movie-specific constants."""
+    """Build SpeechBlocks from ASR timestamps."""
     if not 0.0 <= start < end:
         raise HookError(f"invalid hook window: {start}..{end}")
     needle = _norm(query) if query else ""
@@ -285,7 +285,7 @@ def _ass_text(text: str) -> str:
 
 
 def ass_document(hook: Hook) -> str:
-    """Serif glow captions; peak cues scale up as the second rule lands."""
+    """Serif glow captions; peak cues scale up for emphasis."""
     head = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"

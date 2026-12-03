@@ -1,4 +1,4 @@
-"""Pure signal/frame analysis, mirrored from the reference analyze_edits.py."""
+"""Pure signal and frame analysis: motion, luminance, audio onsets, and frame signatures."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def cut_mask(count: int, fps: float, cuts: Sequence[float]) -> np.ndarray:
 
 
 def video_metrics(frames: np.ndarray, fps: float, cuts: Sequence[float]) -> VideoMetrics:
-    """Same definitions as the TikTok reference analyzer."""
+    """Compute motion percentiles, speed-ramp ratio, slow-hold share, and flash count."""
     motion = diffs(frames)
     lum = lums(frames)
     lum_diff = np.abs(lum[1:] - lum[:-1])

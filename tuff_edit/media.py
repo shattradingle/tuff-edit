@@ -217,8 +217,8 @@ def decode_bgr(
 def _decode_audio_cmd(path: Path, sample_rate: int, *, pan_fallback: bool) -> list[str]:
     cmd = ["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-vn"]
     if pan_fallback:
-        # Some TikTok rips label stereo as LFE+LFE2; swr refuses that layout,
-        # so downmix explicitly instead of letting -ac trip the resampler.
+        # Some H.264/AAC mobile exports tag stereo streams as LFE+LFE2; swr refuses
+        # that layout, so downmix explicitly instead of letting -ac trip the resampler.
         cmd += ["-af", "pan=mono|c0=0.5*c0+0.5*c1"]
     else:
         cmd += ["-ac", "1"]
