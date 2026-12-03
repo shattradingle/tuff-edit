@@ -306,7 +306,7 @@ def ass_document(hook: Hook) -> str:
     )
     peaks = tuple(spec.peak for block in hook.blocks for spec in block.cues)
     lines: list[str] = []
-    for cue, peak in zip(hook.cues, peaks):
+    for cue, peak in zip(hook.cues, peaks, strict=False):
         override = "{\\fs62\\b1\\blur8}" if peak else "{\\blur5}"
         lines.append(
             f"Dialogue: 0,{_ass_time(cue.start)},{_ass_time(cue.end)},Hook,,0,0,0,,"

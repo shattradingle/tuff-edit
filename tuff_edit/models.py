@@ -227,7 +227,7 @@ def _validate_recipe(recipe: Recipe) -> None:
         raise RecipeError("duration and fps must be positive")
     if len(recipe.cuts) < 2:
         raise RecipeError("need at least two cuts")
-    if any(b <= a for a, b in zip(recipe.cuts, recipe.cuts[1:])):
+    if any(b <= a for a, b in zip(recipe.cuts, recipe.cuts[1:], strict=False)):
         raise RecipeError("cuts must be strictly increasing")
     if recipe.cuts[-1] >= recipe.duration:
         raise RecipeError("last cut must land before the reference ends")

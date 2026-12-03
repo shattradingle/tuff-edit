@@ -270,7 +270,7 @@ def pan_crop_expr(
         indices.append(len(xs) - 1)
     points = [(i / fps, xs[i]) for i in indices]
     expr = f"{points[-1][1]:.2f}"
-    for (t0, x0), (t1, x1) in zip(points[-2::-1], points[:0:-1]):
+    for (t0, x0), (t1, x1) in zip(points[-2::-1], points[:0:-1], strict=True):
         span = max(t1 - t0, 1e-4)
         segment = f"({x0:.1f}+({x1 - x0:.1f})*(t-{t0:.4f})/{span:.4f})"
         expr = f"if(lt(t,{t1:.4f}),{segment},{expr})"

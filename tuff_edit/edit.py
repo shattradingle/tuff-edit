@@ -126,7 +126,7 @@ def plan_segments(
     bounds = body_bounds(recipe, hook_len, fps)
     picks = select_candidates(recipe, index, thresholds=thresholds, exclude=exclude, majors=majors)
     segments: list[Segment] = []
-    for i, (start, end, cand) in enumerate(zip(bounds, bounds[1:], picks)):
+    for i, (start, end, cand) in enumerate(zip(bounds, bounds[1:], picks, strict=False)):
         frames = round((end - start) * fps)
         if frames < 1:
             raise BuildError(f"body shot {i} rounds to zero frames")

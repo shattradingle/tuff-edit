@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
 
 [project.optional-dependencies]
 asr = ["faster-whisper>=1.2"]
+dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 tuff-edit = "tuff_edit.cli:main"
@@ -30,7 +31,7 @@ target-version = "py312"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["tuff_edit"]

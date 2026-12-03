@@ -76,7 +76,7 @@ def build_recipe(ref: Path, audio_out: Path) -> Recipe:
         height=probe.height,
         cuts=cuts,
         onsets=onsets,
-        drops=tuple(Drop(t, s) for t, s in zip(drop_times, drop_strength)),
+        drops=tuple(Drop(t, s) for t, s in zip(drop_times, drop_strength, strict=True)),
         flash_times=flashes,
         shots=shot_stats(frames, fps, cuts, probe.duration),
         stats=RecipeStats(
