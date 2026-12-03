@@ -1,0 +1,30 @@
+{
+  "moments": [
+    {"name": "cold_open_gun", "start": 130.0, "end": 200.0, "weight": 1.0, "tags": ["gun", "cold_open"]},
+    {"name": "support_group", "start": 700.0, "end": 790.0, "weight": 0.5, "tags": ["group"]},
+    {"name": "say_my_name", "start": 1435.0, "end": 1525.0, "weight": 0.8, "tags": ["fight"]},
+    {"name": "apartment_blast", "start": 1590.0, "end": 1670.0, "weight": 1.4, "tags": ["explosion"]},
+    {"name": "hit_me", "start": 1926.0, "end": 1980.0, "weight": 1.9, "tags": ["fight", "basement"]},
+    {"name": "first_fight", "start": 2025.0, "end": 2120.0, "weight": 1.9, "tags": ["fight", "basement"]},
+    {"name": "blood_brothers", "start": 2315.0, "end": 2415.0, "weight": 1.0, "tags": ["fight"]},
+    {"name": "blood_pint", "start": 2465.0, "end": 2530.0, "weight": 1.0, "tags": ["fight"]},
+    {"name": "club_rules", "start": 2555.0, "end": 2630.0, "weight": 1.3, "tags": ["basement"]},
+    {"name": "police_bomb", "start": 3285.0, "end": 3350.0, "weight": 1.1, "tags": ["explosion"]},
+    {"name": "chemical_burn", "start": 3790.0, "end": 3880.0, "weight": 2.0, "tags": ["tyler", "narrator"]},
+    {"name": "gun_hotel", "start": 4875.0, "end": 4935.0, "weight": 1.6, "tags": ["gun"]},
+    {"name": "marla_police", "start": 5285.0, "end": 5355.0, "weight": 0.8, "tags": ["police"]},
+    {"name": "commissioner", "start": 5475.0, "end": 5555.0, "weight": 0.7, "tags": ["police"]},
+    {"name": "lou_kitchen", "start": 5845.0, "end": 5915.0, "weight": 0.9, "tags": ["fight"]},
+    {"name": "tyler_marla_blood", "start": 6545.0, "end": 6635.0, "weight": 1.2, "tags": ["tyler"]},
+    {"name": "marla_confrontation", "start": 6690.0, "end": 6765.0, "weight": 1.5, "tags": ["marla", "reveal"]},
+    {"name": "same_person", "start": 6778.0, "end": 6815.0, "weight": 2.6, "tags": ["reveal", "tyler"]},
+    {"name": "become_tyler", "start": 6825.0, "end": 6880.0, "weight": 1.8, "tags": ["reveal", "tyler"]},
+    {"name": "changeover", "start": 6882.0, "end": 6930.0, "weight": 1.5, "tags": ["reveal"]},
+    {"name": "deja_vu", "start": 6935.0, "end": 6975.0, "weight": 1.0, "tags": ["reveal"]},
+    {"name": "goodbye_marla", "start": 7075.0, "end": 7165.0, "weight": 2.1, "tags": ["reveal", "marla"]},
+    {"name": "basement_bathtubs", "start": 7260.0, "end": 7315.0, "weight": 1.2, "tags": ["basement"]},
+    {"name": "bombs_buildings", "start": 7555.0, "end": 7610.0, "weight": 1.5, "tags": ["bomb"]},
+    {"name": "firing_gun", "start": 7635.0, "end": 7685.0, "weight": 1.6, "tags": ["gun"]},
+    {"name": "rooftop_final", "start": 8085.0, "end": 8175.0, "weight": 2.3, "tags": ["rooftop", "gun"]}
+  ]
+}

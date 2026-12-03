@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "start": 2576.4,
+      "end": 2577.66,
+      "cues": [{"offset": 0.0, "duration": 1.26, "text": "The first rule of Fight Club is,"}]
+    },
+    {
+      "start": 2578.38,
+      "end": 2579.84,
+      "cues": [{"offset": 0.0, "duration": 1.46, "text": "you do not talk about Fight Club."}]
+    },
+    {
+      "start": 2581.14,
+      "end": 2582.72,
+      "cues": [{"offset": 0.0, "duration": 1.58, "text": "The second rule of Fight Club is,", "peak": true}]
+    },
+    {
+      "start": 2583.82,
+      "end": 2586.42,
+      "cues": [{"offset": 0.0, "duration": 2.6, "text": "you DO NOT TALK about Fight Club!", "peak": true}]
+    }
+  ]
+}
