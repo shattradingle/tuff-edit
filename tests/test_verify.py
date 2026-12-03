@@ -24,13 +24,13 @@ def preset_hook():
 
 
 def test_frame_picks_starts_at_the_peak_cue() -> None:
-    picks = frame_picks(preset_hook(), 6.91, 18.56, 30)
+    picks = frame_picks(preset_hook(), 6.91, 18.56)
     assert picks[0] == pytest.approx(5.71, abs=0.01)
     assert all(0.1 < t < 18.41 for t in picks)
 
 
 def test_frame_picks_without_hook_uses_hook_proportion() -> None:
-    picks = frame_picks(None, 7.26, 18.56, 30)
+    picks = frame_picks(None, 7.26, 18.56)
     assert picks[0] == pytest.approx(3.99, abs=0.02)
 
 

@@ -29,7 +29,7 @@ def _filter_pool(candidates: Sequence[Candidate], thresholds: SelectThresholds) 
 
 def _relaxed_pool(
     candidates: Sequence[Candidate], thresholds: SelectThresholds, needed: int
-) -> tuple[list[Candidate], SelectThresholds]:
+) -> list[Candidate]:
     """Step down only when the strict close-up gate cannot cover every shot."""
     pool = _filter_pool(candidates, thresholds)
     active = thresholds
@@ -45,7 +45,7 @@ def _relaxed_pool(
             needed,
         )
         pool = _filter_pool(candidates, active)
-    return pool, active
+    return pool
 
 
 def _excluded(start: float, ranges: Sequence[tuple[float, float]]) -> bool:
@@ -105,7 +105,7 @@ def select_candidates(
     """Pick unique face-forward shots, ranked by the energy each cut needs."""
     needs = [shot.duration for shot in recipe.shots]
     gate = thresholds or thresholds_for("live")
-    pool, _ = _relaxed_pool(index.candidates, gate, len(needs))
+    pool = _relaxed_pool(index.candidates, gate, len(needs))
     if not pool:
         raise BuildError("source index has no face-forward high-energy shots")
     chosen: list[Candidate] = []

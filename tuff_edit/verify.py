@@ -93,7 +93,7 @@ def max_pair_similarity(signatures: Sequence[Sequence[float]]) -> float:
     return max(sims) if sims else 0.0
 
 
-def frame_picks(hook: Hook | None, hook_len: float, duration: float, fps: int) -> list[float]:
+def frame_picks(hook: Hook | None, hook_len: float, duration: float) -> list[float]:
     picks: list[float] = []
     if hook is not None and hook.cues:
         peak = hook.cues[-1]
@@ -116,7 +116,7 @@ def gray_signature(frame: np.ndarray) -> tuple[float, ...]:
 
 
 def centered_faces(frames: Sequence[np.ndarray], profile: str = "live") -> tuple[float, float]:
-    """Square frames are detected square; never squash 1080x1080 to 640x266."""
+    """Detect subjects on square-resized frames so aspect ratio matches the detector."""
     if not frames:
         return 0.0, 1.0
     detector = None if profile == "anime" else load_detector(SQUARE_FACE, SQUARE_FACE)
@@ -203,7 +203,7 @@ def verify(
     out = analyze_video(render, planned_cuts=planned)
     rows = comparison_rows(analyze_video(ref_path), out)
     print_table(rows, "reference", "render")
-    times = frame_picks(hook, manifest.hook_len, out.duration, fps)
+    times = frame_picks(hook, manifest.hook_len, out.duration)
     made = extract_frames(render, times, frames_dir)
     images = [cv2.imread(str(path)) for path in made]
     if any(image is None for image in images):
