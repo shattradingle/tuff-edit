@@ -95,21 +95,55 @@ def test_drop_has_no_speech() -> None:
 
 def test_centered_faces_uses_a_400_square_detector(monkeypatch) -> None:
     import tuff_edit.verify as verify
-    from tuff_edit.subject import Subject
 
-    calls: dict[str, object] = {}
+    requested_sizes: list[tuple[int, int]] = []
+    seen_shapes: list[tuple[int, int]] = []
 
-    def fake_detector(width, height):
-        calls["detector"] = (width, height)
-        return None
+    class _RecordingDetector:
+        def __init__(self, width: int, height: int, box_x: float) -> None:
+            self._size = (width, height)
+            self._box_x = box_x
 
-    def fake_resize(frame, size):
-        calls["resize"] = size
-        return np.zeros((size[1], size[0], 3), dtype=np.uint8)
+        def getInputSize(self) -> tuple[int, int]:
+            return self._size
 
-    monkeypatch.setattr(verify, "load_detector", fake_detector)
-    monkeypatch.setattr(verify.cv2, "resize", fake_resize)
-    monkeypatch.setattr(verify, "detect_subject", lambda frames, detector: Subject(0.5, 0, 0, 0))
-    centered_faces([np.zeros((1080, 1080, 3), dtype=np.uint8)])
-    assert calls["detector"] == (400, 400)
-    assert calls["resize"] == (400, 400)
+        def setInputSize(self, size: tuple[int, int]) -> None:
+            self._size = tuple(size)
+
+        def detect(self, frame: np.ndarray) -> tuple[int, np.ndarray]:
+            h, w = frame.shape[:2]
+            seen_shapes.append((w, h))
+            row = np.zeros((1, 15), dtype=np.float32)
+            row[0, 0] = self._box_x
+            row[0, 1] = 100.0
+            row[0, 2] = 120.0
+            row[0, 3] = 120.0
+            row[0, -1] = 0.92
+            return (1, row)
+
+    def fake_load(width: int, height: int) -> _RecordingDetector:
+        requested_sizes.append((width, height))
+        # Center of box = (200 + 60) / 400 = 0.65 -> off-centre = 0.15
+        return _RecordingDetector(width, height, box_x=200.0)
+
+    monkeypatch.setattr(verify, "load_detector", fake_load)
+    frames = [np.full((1080, 1080, 3), 90, dtype=np.uint8) for _ in range(2)]
+    face_frac, off_centre = centered_faces(frames, profile="live")
+    assert requested_sizes == [(400, 400)]
+    assert seen_shapes == [(400, 400), (400, 400)]
+    assert face_frac == pytest.approx(1.0)
+    assert off_centre == pytest.approx(0.15, abs=0.005)
+
+
+def test_centered_faces_anime_uses_saliency_without_loading_yunet(monkeypatch) -> None:
+    import tuff_edit.verify as verify
+
+    def fail_load(*_args, **_kwargs):
+        raise AssertionError("anime profile must not load YuNet in centered_faces")
+
+    monkeypatch.setattr(verify, "load_detector", fail_load)
+    frame = np.zeros((1080, 1080, 3), dtype=np.uint8)
+    frame[200:800, 440:640] = 240
+    face_frac, off_centre = centered_faces([frame], profile="anime")
+    assert face_frac == pytest.approx(1.0)
+    assert off_centre < 0.10

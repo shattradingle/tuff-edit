@@ -121,11 +121,7 @@ def centered_faces(frames: Sequence[np.ndarray], profile: str = "live") -> tuple
         return 0.0, 1.0
     detector = None if profile == "anime" else load_detector(SQUARE_FACE, SQUARE_FACE)
     small = np.stack([cv2.resize(f, (SQUARE_FACE, SQUARE_FACE)) for f in frames])
-    subject = (
-        detect_subject(small, detector)
-        if profile == "live"
-        else detect_subject(small, detector, profile=profile)
-    )
+    subject = detect_subject(small, detector, profile=profile)
     if subject.face_frac <= 0.0:
         return 0.0, 1.0
     return subject.face_frac, abs(subject.x - 0.5)
